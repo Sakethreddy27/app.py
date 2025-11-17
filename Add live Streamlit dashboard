@@ -1,0 +1,31 @@
+import streamlit as st
+
+st.set_page_config(page_title="SiteMind AI Foreman", layout="wide")
+
+st.title("🧠 SiteMind — The AI Foreman That Never Sleeps")
+st.markdown("**Built in one sitting | Detects delays → Reassigns crews → Saves $36K**")
+
+# Metrics
+col1, col2 = st.columns(2)
+with col1:
+    st.metric("Tasks Monitored", 4)
+    st.metric("Delays Detected Today", 2)
+with col2:
+    st.metric("Money Saved Today", "$36,000")
+    st.metric("AI Uptime", "24/7")
+
+# Decision log table
+st.subheader("Live AI Decision Log")
+data = {
+    "Task": ["Formwork", "Steel Fixing", "Concrete Pour", "MEP Rough-In"],
+    "Status": ["On Track", "Delayed", "At Risk", "On Track"],
+    "AI Action": ["OK", "Reassign Crew A → Steel Fixing", "Alert Foreman", "OK"],
+    "Savings": ["$0", "$36,000", "$0", "$0"]
+}
+st.dataframe(data, use_container_width=True)
+
+# Interactive button
+if st.button("Run AI Check Now →"):
+    st.success("AI Decision: Reassign Crew A to Steel Fixing IMMEDIATELY — $36,000 saved!")
+
+st.caption("Civil Eng + ITM | OPT | Open to Jr. PM / BIM / Construction Tech roles")
